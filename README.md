@@ -1,0 +1,86 @@
+# OrientHAR
+
+**Yürüyüşle yön kalibrasyonu ve kişiselleştirme ile gerçek zamanlı akıllı telefon aktivite tanıma**
+
+Derin Öğrenme dönem projesi (bireysel). Akıllı telefonun ivmeölçer ve jiroskop sinyallerinden altı aktiviteyi (yürüme, merdiven çıkma, merdiven inme, oturma, ayakta durma, uzanma) tanıyan bir 1D-CNN; iPhone'dan canlı veri alan bir sunucu ve panel; telefonun takılış yönü değiştiğinde modeli düzelten yürüyüş tabanlı yön kalibrasyonu ve az veriyle kişiselleştirme deneyleri.
+
+> Model telefonda değil, Mac'te çalışır: iPhone Safari sensör verisini WebSocket ile gönderir (uzaktan gerçek zamanlı çıkarım).
+
+## Sonuçlar
+
+Tüm sonuçlar **kişi bazlı** ayrımla (test kişileri eğitimde hiç yok), 3 seed'in topluluğu olarak verilmiştir. Ayrıntı: [docs/teknik_rapor.md](docs/teknik_rapor.md).
+
+| Deney | Sonuç (macro-F1) |
+|---|---|
+| UCI HAR test (9 kişi): SVM / CNN / CNN-LSTM / **CNN derin_k7** | 0,816 / 0,888 / 0,888 / **0,903** (acc %90,3) |
+| UCI test + yürüyüş yön kalibrasyonu (ek deney) | 0,925 |
+| UCI modeli → MotionSense iPhone (cep), yeniden eğitimsiz | 0,074 |
+| **Final model** (UCI + MotionSense, kanonik yön): UCI test / iPhone test (8 kişi) | **0,900 / 0,913** |
+| Final model + kişiselleştirme (~4 dk veri, 8 iPhone kullanıcısı, ayrı test oturumu) | 0,906 → **0,944** (acc %96,0) |
+
+![Veri setleri arası genelleme](results/figures/m4_veri_setleri_arasi.png)
+![Kişiselleştirme](results/figures/m7_kisisellestirme.png)
+
+## Klasör yapısı
+
+```
+app/            canlı sistem: server.py (FastAPI + WebSocket), static/ (telefon ve panel sayfaları), stage0_server.py (Aşama 0 sensör testi)
+src/            preprocess.py (iPhone → UCI biçimi, 50 Hz, pencereleme, kalibrasyon), models.py, inference.py,
+                canli.py (canlı işleme çekirdeği), datasets.py (UCI HAR ve MotionSense yükleyiciler), train.py
+experiments/    e6_motionsense_aktarim.py, e7_ortak_egitim.py, e8_kisisellestirme.py, ortak.py
+notebooks/      02_modeller_dlP.ipynb: Colab'da yapılan veri analizi, SVM, CNN, CNN-LSTM, arama ve test (Hücre 1–35)
+artifacts/      eğitilmiş modeller (derin_k7_s*.pt: UCI ana model; v2/: UCI+MotionSense ortak modeller) ve cetveller
+results/        deney sonuçları (JSON) ve grafikler
+tests/          birim ve uçtan uca testler (pytest)
+docs/           teknik rapor ve sunum
+```
+
+## Kurulum
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+Veri setleri repoya dahil değildir (`data/` .gitignore'da). İndirme:
+
+- **UCI HAR** (Anguita ve ark., 2013): https://archive.ics.uci.edu/dataset/240 → `data/external/uci/UCI HAR Dataset/`
+- **MotionSense** (Malekzadeh ve ark., 2019), `A_DeviceMotion_data.zip`: https://github.com/mmalekzadeh/motion-sense → `data/external/motionsense/A_DeviceMotion_data/`
+
+## Çalıştırma
+
+```bash
+.venv/bin/python -m pytest -q tests                  # testler
+.venv/bin/python -m experiments.e6_motionsense_aktarim # UCI modeli → MotionSense (yeniden eğitim yok)
+.venv/bin/python -m experiments.e7_ortak_egitim        # UCI + MotionSense ortak eğitim (3 seed)
+.venv/bin/python -m experiments.e8_kisisellestirme     # az veriyle kişiselleştirme
+.venv/bin/python -m experiments.grafikler              # rapor grafikleri → results/figures
+.venv/bin/python -m src.adapt                          # kendi A/C kayıtlarınla kişiselleştirme
+.venv/bin/python -m app.server                         # canlı sistem; terminalde iPhone ve panel adresleri yazar
+.venv/bin/python -m app.server --oynat KAYIT.csv       # kayıtlı veriyi yeniden oynatma (panelde OYNATMA yazar)
+```
+
+Canlı sistem için iPhone ve Mac aynı ağda olmalı (okulda en güvenlisi iPhone'un Kişisel Erişim Noktası). Telefon belin sol önüne yatay takılır: güç düğmesi üstte, ekran dışarı.
+
+## Bilinen sınırlamalar
+
+- UCI'de hataların %62'si oturma ↔ ayakta karışması; ana kaynak telefonun takılış şekli ve kişisel duruş farkı.
+- Yürüyüş kalibrasyonu yerçekimi yönünü düzeltir ama telefonun kendi ekseni etrafındaki dönüşünü belirleyemez.
+- MotionSense'te telefon cepte, canlı demoda belde; kişiselleştirme sonuçları bu farkla yorumlanmalı.
+- Softmax skorları kalibre edilmiş güven değildir; paneldeki yumuşatma yalnızca gösterim katmanıdır.
+- Kişiselleştirme: `src/adapt.py` (A oturumu ile uyarlama, C oturumu ile ölçüm) → `app.server --kisisel`.
+
+## Kaynaklar
+
+- D. Anguita, A. Ghio, L. Oneto, X. Parra, J. L. Reyes-Ortiz. *A Public Domain Dataset for Human Activity Recognition Using Smartphones.* ESANN 2013. (UCI HAR; atıf zorunlu, ticari kullanım yasak)
+- M. Malekzadeh, R. G. Clegg, A. Cavallaro, H. Haddadi. *Mobile Sensor Data Anonymization.* IoTDI 2019. (MotionSense; MIT lisansı)
+- F. J. Ordóñez, D. Roggen. *Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition.* Sensors 16(1), 2016.
+- C. A. Ronao, S.-B. Cho. *Human activity recognition with smartphone sensors using deep learning neural networks.* Expert Systems with Applications, 2016.
+- A. Yurtman, B. Barshan. *Activity Recognition Invariant to Sensor Orientation with Wearable Motion Sensors.* Sensors 17(8), 2017.
+- A. Dehghani ve ark. *A Quantitative Comparison of Overlapping and Non-Overlapping Sliding Windows / Subject Cross Validation in Human Activity Recognition.* arXiv:1904.02666.
+- R. Tello ve ark. *Too Good To Be True: performance overestimation in (re)current practices for Human Activity Recognition.* arXiv:2310.11950.
+- *Combining Public Human Activity Recognition Datasets to Mitigate Labeled Data Scarcity.* arXiv:2306.13735.
+
+## Sunum
+
+10 slaytlık sunumun kaynağı `docs/sunum/` altında (Slides biçimi); konuşma notları her slaytın içinde. Teknik rapor: [docs/teknik_rapor.md](docs/teknik_rapor.md).

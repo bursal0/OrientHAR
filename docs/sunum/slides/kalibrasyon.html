@@ -1,0 +1,15 @@
+<section id="kalibrasyon" class="acik2">
+<p class="ust">3 · Özgün katkı</p>
+<h2>Yürüyüşle yön kalibrasyonu: etiket gerektirmez</h2>
+<div class="akis">
+<div class="adim"><h3>Yürüme anı</h3><p>Model “yürüme” der (≥ 0,7)</p></div><p class="ok">→</p>
+<div class="adim"><h3>Yerçekimi yönü</h3><p>Yürürken insan diktir</p></div><p class="ok">→</p>
+<div class="adim"><h3>Döndürme R</h3><p>Bu yönü eğitimdeki dik yöne çevirir</p></div><p class="ok">→</p>
+<div class="adim"><h3>Kanonik model</h3><p>Tüm pencereler R ile döndürülüp sınıflanır</p></div>
+</div>
+<div class="ikili">
+<div class="kart"><h3>Kanonik yönde ortak eğitim</h3><p>UCI (bel, Samsung) ve MotionSense (cep, iPhone) pencereleri aynı yöne getirilip tek modelle eğitilir. Testte yürüme anları etiketten değil modelin tahmininden bulunur; canlı sistemle aynı.</p></div>
+<div class="kart"><h3>Az veriyle kişiselleştirme</h3><p>Kişinin A oturumu (~4 dk) ile yalnız son katman güncellenir; ayrı C oturumunda ölçülür. Ayarlar yalnızca 4 validation kullanıcısında seçildi.</p></div>
+</div>
+<aside>Bu fikir hata analizinden çıktı: oturma ve ayakta durmayı ayıran tek ipucu eğim, eğim de telefonun nasıl takıldığına bağlı. İnsan yürürken dik olduğu için, yürüme anlarındaki yerçekimi yönü o kişinin dik duruşunu verir. Telefonu bu yöne göre döndürünce takış farkı büyük ölçüde siliniyor. Canlıda kullanıcı sadece birkaç adım yürüyor; etiket gerekmiyor.</aside>
+</section>

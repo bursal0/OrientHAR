@@ -1,0 +1,14 @@
+<section id="sonuc_uci">
+<p class="ust">4 · Sonuçlar: UCI HAR test (9 kişi, tek seferlik)</p>
+<h2>Test: %90,3; kalan hata telefonun takılışından</h2>
+<div class="uclu">
+<div class="kart"><p class="sayi">84 → 2</p><p>yürüme → merdiven hatası, SVM’den CNN’e (H1 doğrulandı)</p></div>
+<div class="kart"><p class="sayi">%62</p><p>hatanın oturma ↔ ayakta ikilisinde (H2 doğrulandı)</p></div>
+<div class="kart"><p class="sayi">%73,5 → %82,8</p><p>telefonu kişinin taktığı kayıtta oturma/ayakta, kalibrasyonla</p></div>
+</div>
+<div class="ikili">
+<img class="grafik" src="/_blob/c5d23981e1b15678348586d64ad900c0" alt="UCI test macro-F1: SVM 0,816, CNN temel 0,888, CNN-LSTM 0,888, CNN derin_k7 0,903, kalibrasyonlu 0,925" style="width:804px;height:360px">
+<img class="grafik" src="/_blob/a8c40dbcf75878fc6df35b1815b04be9" alt="Oturma/ayakta doğruluğu: 1. kayıtta %86,7, kalibrasyonla %89,0; 2. kayıtta %73,5, kalibrasyonla %82,8" style="width:804px;height:360px">
+</div>
+<aside>Ana model testte %90,3 aldı; dürüst değerlendirmede literatür bandı %89–95. CNN, SVM’in en büyük hatasını, yürümeyi merdiven sanmayı neredeyse sıfırladı. Kalan hataların %62’si oturma ile ayakta durma arasında. UCI’de herkes iki kez kaydedilmiş: ilkinde telefon belin soluna sabit, ikincisinde kişi kendisi takmış. Kişi kendisi taktığında doğruluk %86,7’den %73,5’e düşüyor; kalibrasyon bunu %82,8’e çıkarıyor. Kalibrasyonlu %92,5’i ek deney olarak sunuyorum, çünkü fikir kısmen test hata analizinden doğdu.</aside>
+</section>

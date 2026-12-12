@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrientHAR telefon</title>
+<style>
+:root{--bg:#f6f6f4;--kart:#fff;--yazi:#1b1b1a;--ikincil:#5f5e5a;--cizgi:#d3d1c7;--vurgu:#1c5cab;--ana-yazi:#fff;--uyari:#993c1d}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--kart:#262624;--yazi:#f0efec;--ikincil:#b4b2a9;--cizgi:#444441;--vurgu:#86b6ef;--ana-yazi:#0d1b2a;--uyari:#f0997b}}
+*{box-sizing:border-box}body{margin:0;padding:16px;font:17px system-ui;background:var(--bg);color:var(--yazi);max-width:520px}
+h1{font-size:20px;margin:0 0 12px}.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px;margin-bottom:12px}
+button{font:inherit;padding:14px;border-radius:10px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);width:100%}
+button.ana{background:var(--vurgu);color:var(--ana-yazi);border:none}button.secili{outline:3px solid var(--vurgu)}
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:8px}.durum{color:var(--ikincil);font-size:15px;line-height:1.6}
+#tahmin{font-size:30px;font-weight:600;margin:4px 0}.kayit-acik{color:var(--uyari);font-weight:600}
+select{font:inherit;padding:12px;border-radius:10px;width:100%;margin-bottom:8px}
+</style></head>
+<body>
+<h1>OrientHAR telefon</h1>
+<div class="kart">
+  <button id="basla" class="ana">Başlat</button>
+  <p id="durum" class="durum">Hazır. Başlat'a bas ve hareket izni ver.</p>
+</div>
+<div class="kart">
+  <div class="durum">Modelin tahmini</div>
+  <div id="tahmin">–</div>
+  <div id="kalib" class="durum"></div>
+</div>
+<div class="kart">
+  <div class="durum">Şu an ne yapıyorsun? (etiket)</div>
+  <div class="izgara" id="etiketler"></div>
+</div>
+<div class="kart">
+  <div class="durum">Kayıt</div>
+  <select id="oturum">
+    <option value="T">T: takış testi</option>
+    <option value="A">A: uyarlama eğitimi</option>
+    <option value="B">B: kişisel validation</option>
+    <option value="C">C: kişisel test</option>
+    <option value="serbest">serbest</option>
+  </select>
+  <button id="kayit">Kaydı başlat</button>
+  <p id="kayitDurum" class="durum">Kayıt kapalı</p>
+</div>
+<script src="/static/telefon.js"></script>
+</body></html>

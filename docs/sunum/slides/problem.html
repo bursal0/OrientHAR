@@ -1,0 +1,20 @@
+<section id="problem">
+<p class="ust">1 · Problem ve veri</p>
+<h2>Telefonun 2,56 saniyelik hareketinden altı aktiviteyi tanımak</h2>
+<div class="ikili" style="grid-template-columns:1fr 1.5fr">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p>Girdi: 50 Hz’de 128 × 6 pencere (3 eksen ivme + 3 eksen jiroskop). Çıktı: yürüme, merdiven çıkma, merdiven inme, oturma, ayakta, uzanma.</p>
+<p>Kamera ve ek donanım gerekmez: sağlık takibi, yaşlı bakımı, kişisel asistanlar.</p>
+<div class="kart"><h3>Ön işleme</h3><p>Toplam ivme + jiroskop (duruş bilgisi korunur) · cetvel yalnızca eğitim kişilerinden · <span class="vurgu">kişi bazlı bölme</span> (örtüşen pencereler sızıntı yapar) · iPhone verisi 50 Hz’e yeniden örneklenir ve filtrelenir</p></div>
+</div>
+<table class="tablo">
+<tr><th></th><th>UCI HAR</th><th>MotionSense</th><th>Kendi iPhone</th></tr>
+<tr><td>Telefon</td><td>Galaxy S II, bel</td><td>iPhone 6s, ön cep</td><td>iPhone 18 Pro Max, bel</td></tr>
+<tr><td>Kişi</td><td>30</td><td>24</td><td>1</td></tr>
+<tr><td>Pencere</td><td>10.299</td><td>19.505 (5 sınıf)</td><td>canlı + A/B/C kayıtları</td></tr>
+<tr><td>Ayrım (eğitim/val/test)</td><td>16 / 5 / 9 kişi</td><td>12 / 4 / 8 kişi</td><td>ayrı oturumlar</td></tr>
+<tr><td>Sınıf dağılımı</td><td>%13,7–18,9, dengeli</td><td>koşu çıkarıldı</td><td>etiketli kayıt modu</td></tr>
+</table>
+</div>
+<aside>UCI HAR ana veri seti; 30 kişi, telefon belde. Test setindeki 9 kişiye proje sonuna kadar dokunmadım. Pencereler %50 örtüştüğü için rastgele bölmek sızıntı yaratır; bu yüzden her bölme kişiye göre. İkinci veri seti MotionSense: iPhone, ama telefon cepte. Bu sette canlı iPhone hattımızla birebir aynı dönüşümü kullandım; yani başka bir iPhone’dan gelen canlı veri gibi davranıyor.</aside>
+</section>

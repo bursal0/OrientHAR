@@ -1,0 +1,51 @@
+uci {'kip': 'bas', 'lr': 0.0001, 'epoch': 5, 'val_f1_ort': 0.07098922671360833}
+uci {'kip': 'bas', 'lr': 0.0001, 'epoch': 15, 'val_f1_ort': 0.07112432269136428}
+uci {'kip': 'bas', 'lr': 0.001, 'epoch': 5, 'val_f1_ort': 0.12360054277496203}
+uci {'kip': 'bas', 'lr': 0.001, 'epoch': 15, 'val_f1_ort': 0.5997466421664447}
+uci {'kip': 'tum', 'lr': 0.0001, 'epoch': 5, 'val_f1_ort': 0.711361653225407}
+uci {'kip': 'tum', 'lr': 0.0001, 'epoch': 15, 'val_f1_ort': 0.7635558522429324}
+uci {'kip': 'tum', 'lr': 0.001, 'epoch': 5, 'val_f1_ort': 0.8472224568356235}
+uci {'kip': 'tum', 'lr': 0.001, 'epoch': 15, 'val_f1_ort': 0.8818618888607732}
+uci 3 önce 0.082 → sonra 0.959 | UCI 0.903 → 0.138
+uci 6 önce 0.055 → sonra 0.516 | UCI 0.903 → 0.144
+uci 9 önce 0.038 → sonra 0.790 | UCI 0.903 → 0.154
+uci 12 önce 0.073 → sonra 0.980 | UCI 0.903 → 0.064
+uci 15 önce 0.067 → sonra 0.885 | UCI 0.903 → 0.318
+uci 18 önce 0.117 → sonra 0.701 | UCI 0.903 → 0.094
+uci 21 önce 0.068 → sonra 0.894 | UCI 0.903 → 0.080
+uci 24 önce 0.111 → sonra 0.979 | UCI 0.903 → 0.050
+uci ÖZET {'once_f1': 0.07645586314053365, 'sonra_f1': 0.8379969656047964, 'once_acc': 0.09288380412759549, 'sonra_acc': 0.8721745038770041, 'uci_test_f1_sonra_ort': 0.13024702001173483} seçilen {'kip': 'tum', 'lr': 0.001, 'epoch': 15, 'val_f1_ort': 0.8818618888607732}
+ortak {'kip': 'bas', 'lr': 0.0001, 'epoch': 5, 'val_f1_ort': 0.9412897970716148}
+ortak {'kip': 'bas', 'lr': 0.0001, 'epoch': 15, 'val_f1_ort': 0.9418638461256061}
+ortak {'kip': 'bas', 'lr': 0.001, 'epoch': 5, 'val_f1_ort': 0.9439617640405329}
+ortak {'kip': 'bas', 'lr': 0.001, 'epoch': 15, 'val_f1_ort': 0.9476885337163353}
+ortak {'kip': 'tum', 'lr': 0.0001, 'epoch': 5, 'val_f1_ort': 0.9420358857749564}
+ortak {'kip': 'tum', 'lr': 0.0001, 'epoch': 15, 'val_f1_ort': 0.9416373942530134}
+ortak {'kip': 'tum', 'lr': 0.001, 'epoch': 5, 'val_f1_ort': 0.948180401139042}
+ortak {'kip': 'tum', 'lr': 0.001, 'epoch': 15, 'val_f1_ort': 0.9335774079492609}
+ortak 3 önce 0.978 → sonra 0.982 | UCI 0.890 → 0.154
+ortak 6 önce 0.973 → sonra 0.974 | UCI 0.890 → 0.205
+ortak 9 önce 0.788 → sonra 0.785 | UCI 0.890 → 0.655
+ortak 12 önce 0.984 → sonra 0.987 | UCI 0.890 → 0.467
+ortak 15 önce 0.698 → sonra 0.880 | UCI 0.890 → 0.583
+ortak 18 önce 0.535 → sonra 0.937 | UCI 0.890 → 0.185
+ortak 21 önce 0.802 → sonra 0.897 | UCI 0.890 → 0.559
+ortak 24 önce 0.986 → sonra 0.983 | UCI 0.890 → 0.644
+ortak ÖZET {'once_f1': 0.8431223207056625, 'sonra_f1': 0.9279643585167199, 'once_acc': 0.8621732290207338, 'sonra_acc': 0.9495611100421701, 'uci_test_f1_sonra_ort': 0.4315651775666899} seçilen {'kip': 'tum', 'lr': 0.001, 'epoch': 5, 'val_f1_ort': 0.948180401139042}
+kanonik {'kip': 'bas', 'lr': 0.0001, 'epoch': 5, 'val_f1_ort': 0.9250829659051338}
+kanonik {'kip': 'bas', 'lr': 0.0001, 'epoch': 15, 'val_f1_ort': 0.9308352548908702}
+kanonik {'kip': 'bas', 'lr': 0.001, 'epoch': 5, 'val_f1_ort': 0.9344381806276264}
+kanonik {'kip': 'bas', 'lr': 0.001, 'epoch': 15, 'val_f1_ort': 0.9342869254417704}
+kanonik {'kip': 'tum', 'lr': 0.0001, 'epoch': 5, 'val_f1_ort': 0.8615827566436649}
+kanonik {'kip': 'tum', 'lr': 0.0001, 'epoch': 15, 'val_f1_ort': 0.8797034076164346}
+kanonik {'kip': 'tum', 'lr': 0.001, 'epoch': 5, 'val_f1_ort': 0.9096735809435921}
+kanonik {'kip': 'tum', 'lr': 0.001, 'epoch': 15, 'val_f1_ort': 0.9052941419179898}
+kanonik 3 önce 0.935 → sonra 0.961 | UCI 0.900 → 0.874
+kanonik 6 önce 0.980 → sonra 0.983 | UCI 0.900 → 0.885
+kanonik 9 önce 0.787 → sonra 0.786 | UCI 0.900 → 0.871
+kanonik 12 önce 0.977 → sonra 0.986 | UCI 0.900 → 0.864
+kanonik 15 önce 0.876 → sonra 0.919 | UCI 0.900 → 0.881
+kanonik 18 önce 0.974 → sonra 0.974 | UCI 0.900 → 0.871
+kanonik 21 önce 0.841 → sonra 0.962 | UCI 0.900 → 0.881
+kanonik 24 önce 0.876 → sonra 0.980 | UCI 0.900 → 0.863
+kanonik ÖZET {'once_f1': 0.9056195407603114, 'sonra_f1': 0.9438329817883858, 'once_acc': 0.925042579615428, 'sonra_acc': 0.9602682576134242, 'uci_test_f1_sonra_ort': 0.8736003436130491} seçilen {'kip': 'bas', 'lr': 0.001, 'epoch': 5, 'val_f1_ort': 0.9344381806276264}

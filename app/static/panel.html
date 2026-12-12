@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrientHAR panel</title>
+<style>
+:root{--bg:#f6f6f4;--kart:#fff;--yazi:#1b1b1a;--ikincil:#5f5e5a;--cizgi:#d3d1c7;--izgara:#ecebe6;--vurgu:#1c5cab;--ana-yazi:#fff;
+  --uyari-bg:#faece7;--uyari:#712b13;--ok-bg:#e1f5ee;--ok:#085041;--bar:#2a78d6;--x:#2a78d6;--y:#eb6834;--z:#1baf7a}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--kart:#262624;--yazi:#f0efec;--ikincil:#b4b2a9;--cizgi:#444441;--izgara:#333331;
+  --vurgu:#86b6ef;--ana-yazi:#0d1b2a;--uyari-bg:#4a1b0c;--uyari:#f5c4b3;--ok-bg:#04342c;--ok:#9fe1cb;--bar:#3987e5;--x:#3987e5;--y:#d95926;--z:#199e70}}
+*{box-sizing:border-box}body{margin:0;padding:20px;font:15px system-ui;background:var(--bg);color:var(--yazi)}
+h1{font-size:20px;margin:0}.ust{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rozet{padding:4px 12px;border-radius:8px;font-size:13px;font-weight:600}.ok{background:var(--ok-bg);color:var(--ok)}.uyari{background:var(--uyari-bg);color:var(--uyari)}
+.izgara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+@media (max-width:900px){.izgara{grid-template-columns:minmax(0,1fr)}}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px}
+.etiket{font-size:13px;color:var(--ikincil);margin-bottom:6px}#aktivite{font-size:40px;font-weight:600;margin:4px 0 2px}
+#aktivite.eski{color:var(--ikincil)}.satir{display:flex;gap:16px;flex-wrap:wrap;color:var(--ikincil);font-size:14px;margin-top:6px}
+.bar{display:grid;grid-template-columns:120px 1fr 52px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bar .iz{height:14px;background:var(--izgara);border-radius:4px;overflow:hidden}.bar .dolu{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}canvas{width:100%;height:170px;display:block}
+.lejant{display:flex;gap:14px;font-size:13px;color:var(--ikincil);margin:4px 0 8px}.lejant i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:4px}
+.dugmeler{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);cursor:pointer}
+button.secili{background:var(--vurgu);color:var(--ana-yazi);border-color:var(--vurgu)}select{font:inherit;padding:7px;border-radius:8px}
+.not{font-size:12px;color:var(--ikincil);margin-top:10px}
+</style></head>
+<body>
+<div class="ust">
+  <h1>OrientHAR: canlı aktivite tanıma</h1>
+  <div><span id="mod" class="rozet ok">CANLI</span> <span id="baglanti" class="rozet uyari">bağlantı yok</span></div>
+</div>
+<div class="izgara">
+  <div>
+    <div class="kart">
+      <div class="etiket">Tahmin edilen aktivite (ham model çıktısı)</div>
+      <div id="aktivite" class="eski">–</div>
+      <div class="satir"><span id="yumusak"></span><span id="gercek"></span></div>
+      <div id="barlar" style="margin-top:12px"></div>
+      <div class="not">Skorlar softmax çıktısıdır, kalibre edilmiş güven değildir. Yumuşatılmış tahmin yalnızca gösterim katmanıdır.</div>
+    </div>
+    <div class="kart" style="margin-top:16px">
+      <div class="etiket">Bağlantı ve model</div>
+      <div class="satir"><span id="hz"></span><span id="paket"></span><span id="eksik"></span></div>
+      <div class="satir"><span id="ms"></span><span id="ortivme"></span></div>
+    </div>
+    <div class="kart" style="margin-top:16px">
+      <div class="etiket">Yön kalibrasyonu (yürüyüşten)</div>
+      <div id="kalibDurum" class="satir"></div>
+      <div class="dugmeler">
+        <button id="kalibAc">Kalibrasyon açık</button>
+        <button id="kalibSifirla">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="kart">
+      <div class="etiket">Modele giren son pencere (2,56 sn, UCI birimleri)</div>
+      <div class="lejant"><span><i style="border-color:var(--x)"></i>x</span><span><i style="border-color:var(--y);border-top-style:dashed"></i>y</span><span><i style="border-color:var(--z);border-top-style:dotted"></i>z</span></div>
+      <div class="etiket">ivme (g)</div><canvas id="ivme"></canvas>
+      <div class="etiket" style="margin-top:8px">jiroskop (rad/s)</div><canvas id="jiro"></canvas>
+    </div>
+    <div class="kart" style="margin-top:16px">
+      <div class="etiket">Etiketli kayıt</div>
+      <div class="dugmeler" id="etiketler"></div>
+      <div class="dugmeler">
+        <select id="oturum"><option value="T">T: takış testi</option><option value="A">A: uyarlama</option>
+          <option value="B">B: kişisel validation</option><option value="C">C: kişisel test</option><option value="serbest">serbest</option></select>
+        <button id="kayit">Kaydı başlat</button>
+      </div>
+      <div id="kayitDurum" class="satir"></div>
+    </div>
+  </div>
+</div>
+<script src="/static/panel.js"></script>
+</body></html>

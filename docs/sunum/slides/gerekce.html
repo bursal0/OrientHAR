@@ -1,0 +1,14 @@
+<section id="gerekce" class="acik2">
+<p class="ust">2 · Mimari seçiminin gerekçesi</p>
+<h2>Veri bir fotoğraf değil, sırası önemli bir zaman serisi</h2>
+<div class="uclu">
+<div class="kart"><h3>SVM (özet özellik)</h3><p>Ortalama, std, min, maks. 128 anı karıştırsan da aynı kalır: <b>sırayı göremez</b>. Kıyas çizgisi.</p></div>
+<div class="kart"><h3>1D-CNN</h3><p>Filtre zaman boyunca kayar, adım darbesi gibi <b>yerel şekilleri</b> bulur; ağırlık paylaşımıyla az parametre.</p></div>
+<div class="kart"><h3>CNN-LSTM</h3><p>CNN’in bulduğu şekillerin <b>sırasını</b> hafızada tutar; daha büyük ve yavaş.</p></div>
+</div>
+<div class="kart">
+<h3>Hipotezler</h3>
+<p><b>H1</b> Sırayı kullanan modeller, özellikle yürüme ↔ merdiven ayrımında SVM’i geçer. <b>H2</b> En çok karışan ikili oturma ↔ ayakta olur. <b>H3</b> Başka telefon ve yerleşimde başarı düşer; kalibrasyon ve az veriyle kişiselleştirme bunu geri kazandırır.</p>
+</div>
+<aside>Neden derin öğrenme? Çünkü yürüme ile merdiven çıkmayı ayıran şey adımın şekli ve sırası; ortalama ya da std gibi özetler bunu taşımıyor. Karıştırma deneyi: bir pencerenin 128 anını karıştırırsanız SVM’in özellikleri hiç değişmez, CNN ise farkı görür. Üç hipotezi baştan yazdım, sonuçlarda tek tek test ettim.</aside>
+</section>

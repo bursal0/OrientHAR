@@ -1,0 +1,17 @@
+<section id="sonuc_genel">
+<p class="ust">4 · Sonuçlar: başka telefon ve kişiselleştirme</p>
+<h2>UCI modeli iPhone’da çöktü; kanonik ortak eğitim ikisinde de çalışıyor</h2>
+<div class="ikili" style="grid-template-columns:1.05fr 1fr">
+<img class="grafik" src="/_blob/b78e5b4725c22638c70ce5da265f5ebe" alt="Macro-F1: yalnız UCI modeli UCI’de 0,90, iPhone’da 0,07; UCI ve iPhone verisiyle 0,89 ve 0,86; kanonik yönde 0,90 ve 0,91" style="width:840px;height:404px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<h3>Kişiselleştirme: 8 iPhone kullanıcısı, ayrı test oturumu</h3>
+<table class="tablo">
+<tr><th>Temel model</th><th>Önce</th><th>Sonra</th><th>UCI’yi unutma</th></tr>
+<tr><td>Yalnız UCI</td><td>0,08</td><td>0,84</td><td>0,90 → 0,13</td></tr>
+<tr class="sec"><td>Final (kanonik)</td><td>0,91</td><td>0,94</td><td>0,90 → 0,87</td></tr>
+</table>
+<p>Macro-F1 · kişi başına ~4 dk etiketli veri · 5 kişide iyileşme, hiçbirinde kötüleşme yok. Final modelde doğruluk <span class="vurgu">%96,0</span>.</p>
+</div>
+</div>
+<aside>UCI’de eğitilen model, cepteki iPhone verisinde 0,07’ye düştü; literatürde de veri setleri arası denemelerde F1’in 0,16 civarına düştüğü raporlanıyor. Cep uylukta, model ise belde eğitildi. İki veri setini aynı yöne kalibre edip birlikte eğitince final model UCI’de 0,90’ı korurken iPhone kullanıcılarında 0,91 aldı. Kişiselleştirme: yalnız UCI modelinde 4 dakikalık veri 0,08’i 0,84’e çıkarıyor ama model UCI’yi unutuyor. Final modelde sadece son katmanı güncellemek yetiyor: 0,94 ve unutma yok denecek kadar az. H3 doğrulandı.</aside>
+</section>

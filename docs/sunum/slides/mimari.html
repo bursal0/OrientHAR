@@ -1,0 +1,25 @@
+<section id="mimari">
+<p class="ust">3 · Kendi çözümüm</p>
+<h2>Ana model: 3 bloklu 1D-CNN, bir tam yürüme döngüsünü görüyor</h2>
+<div class="akis">
+<div class="adim"><h3>Girdi</h3><p>6 kanal × 128 an</p></div><p class="ok">→</p>
+<div class="adim"><h3>3 blok</h3><p>Conv1d (k=7) + BN + ReLU + MaxPool · 32 / 64 / 128 filtre</p></div><p class="ok">→</p>
+<div class="adim"><h3>Global ortalama</h3><p>128 özellik</p></div><p class="ok">→</p>
+<div class="adim"><h3>Dropout + Linear</h3><p>6 sınıf skoru</p></div>
+</div>
+<div class="ikili" style="grid-template-columns:1.2fr 1fr">
+<table class="tablo">
+<tr><th>Eğitim ayarı</th><th>Değer</th></tr>
+<tr><td>Kayıp / optimizer</td><td>CrossEntropy · Adam, lr 0,001, batch 64</td></tr>
+<tr><td>Durdurma</td><td>Val macro-F1, sabır 5, en fazla 30 epoch</td></tr>
+<tr><td>Kararlılık</td><td>Gradyan kırpma 1,0 · 3 seed topluluğu</td></tr>
+<tr><td>Boyut / hız</td><td>74.470 parametre · ~1 ms / pencere</td></tr>
+</table>
+<div class="kart">
+<p class="etiket">Mimari araması (6 ayar × 3 seed)</p>
+<p class="sayi">0,32 → 1,0 sn</p>
+<p>Görüş alanını büyütmek (derinlik) +1 puan getirdi; filtre sayısını artırmak (genişlik) getirmedi. Jiroskopta tekrar süresi ~1,1 sn olan çift adım ilk kez tek bakışta görülüyor.</p>
+</div>
+</div>
+<aside>Temel CNN 2 bloktu ve her çıktısı sinyalin sadece 0,32 saniyesini görüyordu; bu bir adımın parçası. 3 blok ve kernel 7 ile görüş alanı 1 saniyeye çıktı. Daha büyük model değil, doğru zaman ölçeğine bakan model kazandı. LSTM’i de denedim: 3,8 kat parametreyle anlamlı fark getirmedi. Döndürmeyle veri çoğaltma oturma/ayakta ayrımını bozduğu için kullanılmadı.</aside>
+</section>

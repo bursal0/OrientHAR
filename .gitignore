@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+.certs/
+data/raw/
+.venv/
+data/external/
+data/processed/
+.impeccable/
+/Derin_Ogrenme_Donem_Projesi_Yonergesi.pdf
+/MotionSense_HAR_Proje_Rehberi.pdf
+results/e7_log.txt
