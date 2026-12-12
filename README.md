@@ -1,6 +1,27 @@
+<div align="center">
+
 # OrientHAR
 
 **Yürüyüşle yön kalibrasyonu ve kişiselleştirme ile gerçek zamanlı akıllı telefon aktivite tanıma**
+
+*Real-time human activity recognition from a live iPhone stream, with walking-based orientation calibration and few-shot personalization*
+
+<img src="https://img.shields.io/badge/PyTorch-1D--CNN-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch">
+<img src="https://img.shields.io/badge/FastAPI-WebSocket-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+<img src="https://img.shields.io/badge/iPhone-Safari_DeviceMotion-111111?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone">
+<img src="https://img.shields.io/badge/tests-11_passing-2A9D8F?style=for-the-badge" alt="tests">
+
+<img src="docs/img/panel.png" width="100%" alt="OrientHAR canlı panel: kayıttan oynatılan iPhone verisinde merdiven çıkma tahmini">
+
+<sub>Canlı panel (MotionSense iPhone kaydının yeniden oynatılması): yürüyüşten kalibrasyon aktif, model merdiven çıkmayı %99 ile tanıyor.</sub>
+
+| UCI HAR test | iPhone (cep) test, 8 yeni kişi | + kişiselleştirme (~4 dk veri) |
+|:---:|:---:|:---:|
+| **F1 0,900** | **F1 0,913** | **F1 0,944** |
+
+</div>
+
+---
 
 Derin Öğrenme dönem projesi (bireysel). Akıllı telefonun ivmeölçer ve jiroskop sinyallerinden altı aktiviteyi (yürüme, merdiven çıkma, merdiven inme, oturma, ayakta durma, uzanma) tanıyan bir 1D-CNN; iPhone'dan canlı veri alan bir sunucu ve panel; telefonun takılış yönü değiştiğinde modeli düzelten yürüyüş tabanlı yön kalibrasyonu ve az veriyle kişiselleştirme deneyleri.
 

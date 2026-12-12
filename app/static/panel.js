@@ -69,7 +69,7 @@ function ciz(d) {
     `<div class="bar"><span>${ad}</span><div class="iz"><div class="dolu" style="width:${(100 * p[i]).toFixed(1)}%"></div></div><span>${(100 * p[i]).toFixed(0)}%</span></div>`).join("");
 
   el("ms").textContent = t && t.model_ms != null ? `model süresi: ${t.model_ms} ms (3 model topluluğu)` : "";
-  el("ortivme").textContent = t && t.ortalama_ivme ? `ortalama ivme (g): x ${t.ortalama_ivme[0]}, y ${t.ortalama_ivme[1]}, z ${t.ortalama_ivme[2]}` : "";
+  el("ortivme").textContent = t && t.ortalama_ivme ? `ortalama ivme (g): x ${t.ortalama_ivme[0].toFixed(2)}, y ${t.ortalama_ivme[1].toFixed(2)}, z ${t.ortalama_ivme[2].toFixed(2)}` : "";
   cizgi(el("ivme"), t && t.sinyal, [0, 1, 2], [-2, 2]);
   cizgi(el("jiro"), t && t.sinyal, [3, 4, 5], [-4, 4]);
 
