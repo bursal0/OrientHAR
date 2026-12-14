@@ -13,7 +13,7 @@
 
 <img src="docs/img/panel.png" width="100%" alt="OrientHAR canlı panel: kayıttan oynatılan iPhone verisinde merdiven çıkma tahmini">
 
-<sub>Canlı panel (MotionSense iPhone kaydının yeniden oynatılması): yürüyüşten kalibrasyon aktif, model merdiven çıkmayı %99 ile tanıyor.</sub>
+<sub>Canlı panel (eğitimde hiç görülmemiş MotionSense test kişisinin iPhone kaydı yeniden oynatılıyor): yürüyüşten yön kalibrasyonu aktif, model merdiven çıkmayı %95 ile tanıyor; geçmiş şeridinde model ile gerçek etiket yan yana.</sub>
 
 | UCI HAR test | iPhone (cep) test, 8 yeni kişi | + kişiselleştirme (~4 dk veri) |
 |:---:|:---:|:---:|
@@ -41,6 +41,28 @@ Tüm sonuçlar **kişi bazlı** ayrımla (test kişileri eğitimde hiç yok), 3 
 
 ![Veri setleri arası genelleme](results/figures/m4_veri_setleri_arasi.png)
 ![Kişiselleştirme](results/figures/m7_kisisellestirme.png)
+
+## Canlı sistem
+
+<table>
+<tr>
+<td width="34%" valign="top"><img src="docs/img/telefon.png" width="100%" alt="OrientHAR telefon sayfası: sensör çalışıyor, tahmin merdiven çıkma, kayıt açık"></td>
+<td valign="top">
+
+**iPhone (Safari):** sensörü okur, 200 ms'lik paketlerle Mac'e yollar; modelin tahminini, kalibrasyon durumunu ve son ~30 saniyenin tahmin şeridini gösterir. Büyük etiket düğmeleri ve süre sayaçlı kayıt (T/A/B/C oturumları) ile kişisel veri telefondan toplanır.
+
+**Mac paneli:**
+- tahmin, softmax güven halkası, son 3 pencerenin yumuşatılmış tahmini, oynatmada gerçek etiketle ✓/✗
+- sınıf olasılıkları ve son ~1 dakikanın tahmin geçmişi (model ↔ gerçek)
+- modele giren 2,56 sn'lik ivme ve jiroskop penceresi
+- örnekleme hızı, paket gecikmesi, eksik ölçüm, model süresi
+- yön kalibrasyonu (10 yürüme penceresi) ve etiketli kayıt; kısayollar `1`–`6` etiket, `R` kayıt
+
+Arayüz koyu/açık temaya uyar, değişen değerler yumuşak geçişle çizilir (azaltılmış hareket ayarına uyar).
+
+</td>
+</tr>
+</table>
 
 ## Klasör yapısı
 
