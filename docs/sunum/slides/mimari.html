@@ -16,10 +16,10 @@
 <tr><td>Boyut / hız</td><td>74.470 parametre · ~1 ms / pencere</td></tr>
 </table>
 <div class="kart">
-<p class="etiket">Mimari araması (6 ayar × 3 seed)</p>
-<p class="sayi">0,32 → 1,0 sn</p>
-<p>Görüş alanını büyütmek (derinlik) +1 puan getirdi; filtre sayısını artırmak (genişlik) getirmedi. Jiroskopta tekrar süresi ~1,1 sn olan çift adım ilk kez tek bakışta görülüyor.</p>
+<p class="etiket">Eğitim eğrisi, 3 seed (düz: train, kesikli: val)</p>
+<img class="grafik" src="/_blob/da12d859666031bf5759e47add3f255e" alt="derin_k7 eğitim eğrisi: train kaybı düşüyor, validation kaybı 3. epoch sonrası yükseliyor; validation macro-F1 0,90–0,94 bandında, erken durdurma 3, 4 ve 14. epoch'u seçiyor" style="width:667px;height:229px">
+<p>Val kaybı artarken F1 sabit: erken durdurma F1’e bakıyor. Mimari araması (6 ayar × 3 seed): görüş alanı <b>0,32 → 1,0 sn</b> +1 puan; genişlik getirmedi.</p>
 </div>
 </div>
-<aside>Temel CNN 2 bloktu ve her çıktısı sinyalin sadece 0,32 saniyesini görüyordu; bu bir adımın parçası. 3 blok ve kernel 7 ile görüş alanı 1 saniyeye çıktı. Daha büyük model değil, doğru zaman ölçeğine bakan model kazandı. LSTM’i de denedim: 3,8 kat parametreyle anlamlı fark getirmedi. Döndürmeyle veri çoğaltma oturma/ayakta ayrımını bozduğu için kullanılmadı.</aside>
+<aside>Temel CNN 2 bloktu ve her çıktısı sinyalin sadece 0,32 saniyesini görüyordu; bu bir adımın parçası. 3 blok ve kernel 7 ile görüş alanı 1 saniyeye çıktı. Daha büyük model değil, doğru zaman ölçeğine bakan model kazandı. LSTM’i de denedim: 3,8 kat parametreyle anlamlı fark getirmedi. Döndürmeyle veri çoğaltma oturma/ayakta ayrımını bozduğu için kullanılmadı. Sağdaki eğri: train kaybı düşerken validation kaybı 3. epoch’tan sonra artıyor ama F1 aynı kalıyor; model doğru sınıfı buluyor ama aşırı emin oluyor. Bu yüzden erken durdurmayı kayba değil macro-F1’e göre yaptım.</aside>
 </section>

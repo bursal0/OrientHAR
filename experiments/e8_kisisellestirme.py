@@ -1,6 +1,6 @@
 """E8: Az veriyle kişiselleştirme, MotionSense'in hiç görülmemiş iPhone kullanıcılarında.
 
-Rehberdeki A/B/C oturum tasarımının karşılığı (her kişi için ayrı kayıt denemeleri):
+A/B/C oturum tasarımının karşılığı (her kişi için ayrı kayıt denemeleri; bkz. docs/teknik_rapor.md §4.5):
   A (uyarlama)  = kısa denemeler (11–16), aktivite başına ~30 sn–1 dk
   C (test)      = uzun denemeler (1–9), A'dan tamamen ayrı oturumlar
 Ayar seçimi (öğrenme hızı, epoch, hangi katmanlar) yalnızca MS validation kişilerinde (1,8,14,20) yapılır,

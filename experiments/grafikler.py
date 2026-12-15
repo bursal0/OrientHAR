@@ -1,6 +1,6 @@
 """Rapor ve sunum grafikleri → results/figures/*.png
 
-Colab'da üretilen sayılar (notebooks/02_modeller_dlP.ipynb, Hücre 24, 26, 28, 32, 33, 34) burada sabit
+Colab'da üretilen sayılar (notebooks/02_modeller_dlP.ipynb, 6, 15, 17 ve 23–25. hücreler) burada sabit
 olarak yazılıdır; Mac'te üretilenler results/*.json dosyalarından okunur.
 """
 import json
@@ -46,7 +46,7 @@ yatay_cubuk(["SVM (30 özellik)", "1D-CNN temel", "CNN-LSTM", "1D-CNN derin_k7",
             "UCI HAR test (9 kişi), macro-F1", "m1_uci_model_karsilastirma",
             renkler=[GRI, MAVI, MAVI, MAVI, YESIL], xmin=0.6)
 
-# 2) seed dağılımı (validation, Colab Hücre 24 ve 26)
+# 2) seed dağılımı (validation, not defterinin 15. hücresi)
 fig, ax = plt.subplots(figsize=(7, 3.2))
 veri = {"temel": [0.917, 0.925, 0.915], "k7": [0.928, 0.919, 0.922], "k9": [0.909, 0.928, 0.905],
         "genis_k7": [0.931, 0.910, 0.912], "derin_k7": [0.931, 0.928, 0.929], "derin_k7_d5": [0.924, 0.923, 0.932],
@@ -61,7 +61,7 @@ ax.set_ylabel("validation macro-F1")
 ax.set_title("Mimari araması: her nokta bir seed, çizgi ortalama", loc="left")
 kaydet(fig, "m2_mimari_arama")
 
-# 3) oturma/ayakta: 1. kayıt (telefon sabit) vs 2. kayıt (kişi kendisi taktı), Colab Hücre 33–34
+# 3) oturma/ayakta: 1. kayıt (telefon sabit) vs 2. kayıt (kişi kendisi taktı), not defterinin 24–25. hücreleri
 fig, ax = plt.subplots(figsize=(7, 3.4))
 x = np.arange(2)
 ax.bar(x - 0.2, [86.7, 73.5], 0.38, color=GRI, label="kalibrasyonsuz")

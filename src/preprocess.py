@@ -14,7 +14,7 @@ ARA_HZ = 100
 PENCERE = 128
 KAYMA = 64
 MAKS_BOSLUK_MS = 100
-# Eğitim setindeki (16 kişi) yürüme pencerelerinin ortalama yerçekimi yönü (Colab Hücre 34)
+# Eğitim setindeki (16 kişi) yürüme pencerelerinin ortalama yerçekimi yönü (not defterinin 25. hücresi)
 G_REF = np.array([0.984, -0.168, -0.060])
 G_REF = G_REF / np.linalg.norm(G_REF)
 

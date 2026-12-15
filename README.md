@@ -23,7 +23,7 @@
 
 ---
 
-Derin Öğrenme dönem projesi (bireysel). Akıllı telefonun ivmeölçer ve jiroskop sinyallerinden altı aktiviteyi (yürüme, merdiven çıkma, merdiven inme, oturma, ayakta durma, uzanma) tanıyan bir 1D-CNN; iPhone'dan canlı veri alan bir sunucu ve panel; telefonun takılış yönü değiştiğinde modeli düzelten yürüyüş tabanlı yön kalibrasyonu ve az veriyle kişiselleştirme deneyleri.
+**Ahmet Yusuf Bursal** · 24120205083 · Derin Öğrenme dönem projesi (bireysel). Akıllı telefonun ivmeölçer ve jiroskop sinyallerinden altı aktiviteyi (yürüme, merdiven çıkma, merdiven inme, oturma, ayakta durma, uzanma) tanıyan bir 1D-CNN; iPhone'dan canlı veri alan bir sunucu ve panel; telefonun takılış yönü değiştiğinde modeli düzelten yürüyüş tabanlı yön kalibrasyonu ve az veriyle kişiselleştirme deneyleri.
 
 > Model telefonda değil, Mac'te çalışır: iPhone Safari sensör verisini WebSocket ile gönderir (uzaktan gerçek zamanlı çıkarım).
 
@@ -70,12 +70,14 @@ Arayüz koyu/açık temaya uyar, değişen değerler yumuşak geçişle çizilir
 app/            canlı sistem: server.py (FastAPI + WebSocket), static/ (telefon ve panel sayfaları), stage0_server.py (Aşama 0 sensör testi)
 src/            preprocess.py (iPhone → UCI biçimi, 50 Hz, pencereleme, kalibrasyon), models.py, inference.py,
                 canli.py (canlı işleme çekirdeği), datasets.py (UCI HAR ve MotionSense yükleyiciler), train.py
-experiments/    e6_motionsense_aktarim.py, e7_ortak_egitim.py, e8_kisisellestirme.py, ortak.py
-notebooks/      02_modeller_dlP.ipynb: Colab'da yapılan veri analizi, SVM, CNN, CNN-LSTM, arama ve test (Hücre 1–35)
+experiments/    uci_egri_ve_hata.py (eğitim eğrileri, test hata matrisleri), e6_motionsense_aktarim.py,
+                e7_ortak_egitim.py, e8_kisisellestirme.py, grafikler.py, demo_kaydi.py, ortak.py
+data/demo/      motionsense_kisi3.csv: demo için yeniden oynatma kaydı (MotionSense test kişisi 3)
+notebooks/      02_modeller_dlP.ipynb: Colab'da yapılan veri analizi, SVM, CNN, CNN-LSTM, arama, test ve kalibrasyon ek deneyi (26 hücre; yalnızca Colab'da çalışır)
 artifacts/      eğitilmiş modeller (derin_k7_s*.pt: UCI ana model; v2/: UCI+MotionSense ortak modeller) ve cetveller
 results/        deney sonuçları (JSON) ve grafikler
 tests/          birim ve uçtan uca testler (pytest)
-docs/           teknik rapor ve sunum
+docs/           teknik_rapor.md ve .pdf, sunum PDF'i (OrientHAR_sunum.pdf) ve kaynağı (sunum/), README görselleri
 ```
 
 ## Kurulum
@@ -93,17 +95,19 @@ Veri setleri repoya dahil değildir (`data/` .gitignore'da). İndirme:
 ## Çalıştırma
 
 ```bash
-.venv/bin/python -m pytest -q tests                  # testler
+.venv/bin/python -m pytest -q tests                  # testler (veri setleri yoksa 1 test atlanır)
+.venv/bin/python -m experiments.uci_egri_ve_hata     # ana modelin eğitim eğrileri ve UCI test hata matrisleri
 .venv/bin/python -m experiments.e6_motionsense_aktarim # UCI modeli → MotionSense (yeniden eğitim yok)
 .venv/bin/python -m experiments.e7_ortak_egitim        # UCI + MotionSense ortak eğitim (3 seed)
 .venv/bin/python -m experiments.e8_kisisellestirme     # az veriyle kişiselleştirme
 .venv/bin/python -m experiments.grafikler              # rapor grafikleri → results/figures
+.venv/bin/python -m experiments.demo_kaydi             # demo oynatma kaydı → data/demo/
 .venv/bin/python -m src.adapt                          # kendi A/C kayıtlarınla kişiselleştirme
 .venv/bin/python -m app.server                         # canlı sistem; terminalde iPhone ve panel adresleri yazar
-.venv/bin/python -m app.server --oynat KAYIT.csv       # kayıtlı veriyi yeniden oynatma (panelde OYNATMA yazar)
+.venv/bin/python -m app.server --oynat data/demo/motionsense_kisi3.csv  # kayıtlı veriyi yeniden oynatma (panelde OYNATMA yazar)
 ```
 
-Canlı sistem için iPhone ve Mac aynı ağda olmalı (okulda en güvenlisi iPhone'un Kişisel Erişim Noktası). Telefon belin sol önüne yatay takılır: güç düğmesi üstte, ekran dışarı.
+Canlı sunucu macOS'ta çalışacak şekilde yazıldı (yerel IP ve sertifika için `ipconfig` ve `openssl` kullanır). iPhone ve Mac aynı ağda olmalı (okulda en güvenlisi iPhone'un Kişisel Erişim Noktası). Telefon belin sol önüne yatay takılır: güç düğmesi üstte, ekran dışarı.
 
 ## Bilinen sınırlamalar
 
@@ -111,7 +115,7 @@ Canlı sistem için iPhone ve Mac aynı ağda olmalı (okulda en güvenlisi iPho
 - Yürüyüş kalibrasyonu yerçekimi yönünü düzeltir ama telefonun kendi ekseni etrafındaki dönüşünü belirleyemez.
 - MotionSense'te telefon cepte, canlı demoda belde; kişiselleştirme sonuçları bu farkla yorumlanmalı.
 - Softmax skorları kalibre edilmiş güven değildir; paneldeki yumuşatma yalnızca gösterim katmanıdır.
-- Kişiselleştirme: `src/adapt.py` (A oturumu ile uyarlama, C oturumu ile ölçüm) → `app.server --kisisel`.
+- Kendi iPhone'umla etiketli kişiselleştirme yapılmadı; sistem hazır: `src/adapt.py` (A oturumu ile uyarlama, C oturumu ile ölçüm) → `app.server --kisisel`. Raporlanan kişiselleştirme sonuçları MotionSense'in 8 test kullanıcısına ait.
 
 ## Kaynaklar
 
@@ -126,4 +130,4 @@ Canlı sistem için iPhone ve Mac aynı ağda olmalı (okulda en güvenlisi iPho
 
 ## Sunum
 
-10 slaytlık sunumun kaynağı `docs/sunum/` altında (Slides biçimi); konuşma notları her slaytın içinde. Teknik rapor: [docs/teknik_rapor.md](docs/teknik_rapor.md).
+Sunum: [docs/OrientHAR_sunum.pdf](docs/OrientHAR_sunum.pdf) (10 slayt). Kaynağı `docs/sunum/` altında; konuşma notları her slaytın `<aside>` bölümünde. Teknik rapor: [docs/teknik_rapor.md](docs/teknik_rapor.md) ([PDF](docs/teknik_rapor.pdf)).

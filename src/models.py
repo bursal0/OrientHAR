@@ -1,4 +1,4 @@
-"""Colab'da eğitilen modellerin birebir aynı tanımı (notebooks/02_modeller_dlP.ipynb, Hücre 25)."""
+"""Colab'da eğitilen modellerin birebir aynı tanımı (notebooks/02_modeller_dlP.ipynb, 16. hücre)."""
 import torch.nn as nn
 
 

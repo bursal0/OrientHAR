@@ -22,7 +22,7 @@ def olc(y, p, siniflar=range(6)):
 
 
 def kisi_kalibre(X, s, yurume_maskesi):
-    """Her kişi için yürüme pencerelerinin yerçekimi yönünü G_REF'e döndürür (Colab Hücre 34 ile aynı)."""
+    """Her kişi için yürüme pencerelerinin yerçekimi yönünü G_REF'e döndürür (not defterinin 25. hücresiyle aynı)."""
     Xc = X.copy()
     for kisi in np.unique(s):
         m = s == kisi

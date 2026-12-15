@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from app import server
 from src import preprocess as pp
 from src.canli import CanliIsleyici
+from src.datasets import CLASSES
 from src.inference import Topluluk
 
 KAYITLAR = sorted(glob.glob("data/raw/stage0_*.csv"))
@@ -63,8 +64,7 @@ def test_bozuk_ve_geriye_giden_satirlar_atilir(model):
 
 
 class SahteYurumeModeli:
-    siniflar = Topluluk.__new__(Topluluk).siniflar if hasattr(Topluluk, "siniflar") else \
-        ["WALKING", "WALKING_UPSTAIRS", "WALKING_DOWNSTAIRS", "SITTING", "STANDING", "LAYING"]
+    siniflar = CLASSES
 
     def olasilik(self, W):
         return np.tile([0.9, 0.02, 0.02, 0.02, 0.02, 0.02], (len(W), 1))

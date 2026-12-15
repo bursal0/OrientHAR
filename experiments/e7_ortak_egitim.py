@@ -10,7 +10,6 @@ Varyantlar:
 Seçim: val'de iki veri setinin macro-F1 ortalaması. 3 seed.
 """
 import json
-import sys
 
 import numpy as np
 import torch

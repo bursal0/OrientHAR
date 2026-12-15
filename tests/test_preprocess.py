@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 
 from src import preprocess as pp
 from src.inference import Topluluk, ornek_pencere

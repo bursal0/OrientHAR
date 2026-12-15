@@ -2,6 +2,8 @@
 
 **Derin Öğrenme Dönem Projesi, teknik rapor** · Bireysel proje · Aralık 2026
 
+**Hazırlayan:** Ahmet Yusuf Bursal · Öğrenci no: 24120205083 · Kod: https://github.com/bursal0/OrientHAR
+
 ## Özet
 
 Akıllı telefonun ivmeölçer ve jiroskop sinyallerinden altı aktiviteyi tanıyan bir 1D-CNN geliştirdik ve iPhone'dan canlı veri alan gerçek zamanlı bir sistem kurduk. UCI HAR'da kişi bazlı, dürüst değerlendirmede ana model test setinde **%90,3 doğruluk / 0,903 macro-F1** aldı. Bu sonuç, aynı koşullarda raporlanan %89–95 aralığındadır. Hataların %62'sinin oturma ↔ ayakta karışmasından geldiğini, bunun da büyük ölçüde **telefonun takılış şeklinden** kaynaklandığını gösterdik: telefonu kişinin kendisi taktığı kayıtlarda bu ikilinin doğruluğu %86,7'den %73,5'e düşüyor. Bu bulgudan yola çıkarak **yürüyüş anlarından yerçekimi yönünü öğrenen bir kalibrasyon** önerdik; kalibrasyon UCI testinde doğruluğu %92,6'ya çıkardı (ek deney). UCI'de eğitilen modeli hiç görmediği bir iPhone veri setinde (MotionSense, telefon cepte) denediğimizde başarı **0,07 macro-F1'e çöktü**. İki veri setini **kanonik yöne kalibre ederek birlikte eğittiğimiz** final model ise UCI'deki başarıyı korurken (0,900) iPhone kullanıcılarında **0,913 macro-F1** aldı. Son olarak, kişi başına yaklaşık 4 dakikalık etiketli veriyle yapılan kişiselleştirme, 8 iPhone kullanıcısının ayrı test oturumlarında macro-F1'i 0,906'dan **0,944**'e (doğruluk %92,5 → %96,0) çıkardı; UCI'deki başarı yalnızca 2,6 puan geriledi.
@@ -30,13 +32,13 @@ Akıllı telefonun ivmeölçer ve jiroskop sinyallerinden altı aktiviteyi tanı
 
 ### 2.2 MotionSense (dış iPhone veri seti)
 
-24 kişi, iPhone 6s **pantolonun ön cebinde**, 50 Hz, CoreMotion (gravity, userAcceleration, rotationRate). UCI'deki karşılığı olan 5 sınıf kullanıldı (koşu çıkarıldı, uzanma yok). Toplam 19.505 pencere. Kişi bazlı ayrım: test 8 kişi (3, 6, …, 24), validation 4 kişi (1, 8, 14, 20), eğitim 12 kişi.
+24 kişi, iPhone 6s **pantolonun ön cebinde**, 50 Hz, CoreMotion (gravity, userAcceleration, rotationRate). UCI'deki karşılığı olan 5 sınıf kullanıldı (koşu çıkarıldı, uzanma yok). Toplam 19.505 pencere. UCI'nin aksine sınıflar dengesizdir: yürüme %27,0, oturma %26,8, ayakta %24,2, merdiven çıkma %12,0, merdiven inme %10,0. Bu yüzden tüm karşılaştırmalarda macro-F1 kullanıldı. Kişi bazlı ayrım: test 8 kişi (3, 6, …, 24), validation 4 kişi (1, 8, 14, 20), eğitim 12 kişi.
 
 **Önemli tasarım kararı:** MotionSense, canlı iPhone hattıyla **birebir aynı** dönüşümden geçirildi (`src/preprocess.py`): toplam ivme = gravity + userAcceleration, birim ve eksen kuralları, 100 Hz ara ızgara, median + 20 Hz Butterworth filtre, 50 Hz, pencereleme. Böylece bu veri seti, "başka bir iPhone'dan gelen canlı veri"nin vekili oldu.
 
 ### 2.3 Kendi iPhone verimiz (Aşama 0)
 
-Safari DeviceMotion ile alınan kayıtlarla eksen ve işaret kuralları deneysel olarak doğrulandı: iOS'ta aşağı bakan eksen +g okur (UCI/Android kuralının tersi), `rotationRate` alpha→x, beta→y, gamma→z eşlenir. Bu, literatürdeki yaygın "alpha = z" varsayımından farklıdır ve yerçekiminin dönüş sırasında jiroskopla tutarlı kayması (R² = 0,74; en yakın alternatif 0,22) ile kanıtlandı. Gerçek örnekleme hızı ~59 Hz ölçüldü; sistem 50 Hz'e yeniden örnekler. 100 ms'den uzun boşluk içeren pencereler atılır.
+Safari DeviceMotion ile alınan kayıtlarla eksen ve işaret kuralları deneysel olarak doğrulandı: iOS'ta aşağı bakan eksen +g okur (UCI/Android kuralının tersi), `rotationRate` alpha→x, beta→y, gamma→z eşlenir. Bu, literatürdeki yaygın "alpha = z" varsayımından farklıdır ve yerçekiminin dönüş sırasında jiroskopla tutarlı kayması (R² = 0,74; en yakın alternatif 0,22) ile kanıtlandı. Gerçek örnekleme hızı ~59 Hz ölçüldü (Aşama 0 kayıtlarında ardışık örnek aralığının medyanı 17 ms); sistem 50 Hz'e yeniden örnekler. 100 ms'den uzun boşluk içeren pencereler atılır.
 
 ## 3. İlgili çalışmalar
 
@@ -67,6 +69,10 @@ Safari DeviceMotion ile alınan kayıtlarla eksen ve işaret kuralları deneysel
 
 CrossEntropyLoss, Adam (lr = 0,001), batch 64, en fazla 30 epoch, validation macro-F1 ile erken durdurma (sabır 5), gradyan kırpma (norm 1,0; LSTM'de gözlenen ani kayıp sıçramalarını önledi). Her model 3 seed ile (42, 7, 123) eğitildi; sonuçlar ortalama ± std ve 3 modelin olasılık ortalaması (topluluk) olarak raporlandı. Denenen ama seçilmeyenler: dropout 0,5, ±10° döndürme ve titreşimle veri çoğaltma, sabit epoch ile 21 kişilik final eğitim.
 
+![Şekil 1](../results/figures/m8_egitim_egrisi.png)
+
+**Şekil 1.** Ana modelin (derin_k7) eğitim süreci, 3 seed. Train kaybı düzenli düşerken validation kaybı 3. epoch'tan sonra yükseliyor; validation macro-F1 ise 0,90–0,94 bandında kalıyor. Model doğru sınıfı bulmaya devam edip olasılıklarında aşırı emin hale geliyor; erken durdurma bu yüzden kayba değil macro-F1'e bakıyor ve 3, 4 ve 14. epoch'ları seçiyor (Colab eğitimindekiyle aynı epoch'lar). Eğriler `experiments/uci_egri_ve_hata.py` ile aynı tarifle Mac'te yeniden eğitilerek çizildi; raporlanan test sonuçları Colab'da eğitilen ve repoda duran modellere aittir. Temel CNN ve CNN-LSTM'in eğrileri Colab not defterindedir.
+
 ### 4.3 Yürüyüşle yön kalibrasyonu (önerdiğimiz yöntem)
 
 İnsan yürürken dik durur. Telefon nasıl takılmış olursa olsun, yürüme pencerelerinin ortalama yerçekimi yönü "bu kişinin dik duruşu"dur. Bu yönü, eğitim setindeki yürümenin ortalama yönüne (g_ref = [0,984, −0,168, −0,060]) çeviren en küçük döndürme (Rodrigues formülü) bulunur ve aynı kayıttaki **tüm** pencerelere, ivme ve jiroskoba birlikte uygulanır. Etiket gerektirmez: canlıda yürüme anları modelin kendi tahmininden (olasılık ≥ 0,7) yakalanır.
@@ -87,30 +93,38 @@ iPhone Safari sensörü okur ve 200 ms'de bir WebSocket ile Mac'e gönderir. Mac
 
 ### 5.1 UCI HAR test (9 kişi, 2947 pencere, tek seferlik değerlendirme)
 
-| Model | Val macro-F1 (3 seed) | **Test macro-F1** (topluluk) | Test accuracy |
+| Model | Val macro-F1 | **Test macro-F1** (topluluk) | Test accuracy |
 |---|---|---|---|
-| SVM | 0,838 | 0,816 (tek model) | 0,820 |
+| SVM | 0,838 (deterministik) | 0,816 (tek model) | 0,820 |
 | 1D-CNN temel | 0,919 ± 0,006 | 0,888 | 0,888 |
 | CNN-LSTM | 0,912 ± 0,003 | 0,888 | 0,889 |
 | **1D-CNN derin_k7** | **0,929 ± 0,001** | **0,903** | **0,903** |
-| derin_k7 + yürüyüş kalibrasyonu (ek deney) | 0,961* | 0,925 | 0,926 |
+| derin_k7 + yürüyüş kalibrasyonu (ek deney) | 0,959* | 0,925 | 0,926 |
 
-\* Kalibrasyonlu validation doğruluğu. Kalibrasyon fikri kısmen test hata analizinden doğduğu için ana sonuç olarak değil, ek deney olarak raporlanmıştır; yöntemde test'e göre ayarlanmış parametre yoktur.
+CNN satırlarında validation değeri 3 seed'in ortalama ± std'sidir. \* Topluluk modelinin kalibrasyonlu validation macro-F1'i. Kalibrasyon fikri kısmen test hata analizinden doğduğu için ana sonuç olarak değil, ek deney olarak raporlanmıştır; yöntemde test'e göre ayarlanmış parametre yoktur.
 
-- **Sıra bilgisinin değeri:** SVM'in en büyük hatası olan yürüme → merdiven çıkma karışması 84 pencereden CNN'de 2'ye indi (yürüme recall'u 0,556 → 0,992).
+- **Sıra bilgisinin değeri:** Testte SVM'in en büyük hatası olan yürüme → merdiven çıkma karışması 114 pencereden ana modelde 1'e indi; yürüme recall'u 0,667 → 0,927 (Şekil 2). Validation'da da aynı tablo görülüyor (84 → 2).
 - **CNN-LSTM:** 3,8 kat parametreyle CNN'e anlamlı bir üstünlük sağlamadı (fark seed'ler arası oynama düzeyinde) ve sınıf bazında daha değişken davrandı. Tek seed'lik ilk denemede oturma sınıfında üstün görünmesi, 3 seed'de tersine döndü.
 - **Validation iyimserliği:** Validation'da 5 kişiden 1'i, testte 9 kişiden 4'ü oturma/ayakta'da ciddi sorunluydu; ~3 puanlık düşüş buradan geliyor.
 
+![Şekil 2](../results/figures/m9_cm_uci_test.png)
+
+**Şekil 2.** UCI test hata matrisleri (9 kişi, 2947 pencere). Sıra bilgisini kullanan CNN, SVM'in yürüme ↔ merdiven karışmalarını büyük ölçüde gideriyor; kalan hatanın çoğu oturma ↔ ayakta hücrelerinde (83 + 95).
+
 ### 5.2 Hata analizi: oturma ↔ ayakta
 
-Ana modelin test hatalarının %62'si bu ikilide. Diğer 4 sınıfta doğruluk %95,6; oturma ve ayakta tek sınıf sayılsa 5 sınıflı doğruluk %96,3 olurdu.
+Ana modelin test hatalarının %62'si (287 hatanın 178'i) bu ikilide (Şekil 2). Diğer 4 sınıfta doğruluk %95,6; oturma ve ayakta tek sınıf sayılsa 5 sınıflı doğruluk %96,3 olurdu.
 
 | | 1. kayıt (telefon belin solunda sabit) | 2. kayıt (telefonu kişi taktı) |
 |---|---|---|
 | Kalibrasyonsuz | %86,7 | %73,5 |
 | Yürüyüş kalibrasyonu | %89,0 | %82,8 |
 
-En uç örnekte (test kişisi 10) model 1. kayıtta iki sınıfı %100 doğru, 2. kayıtta **tamamen ters** tahmin ediyor. Kalibrasyon 9 test kişisinden 5'inde belirgin düzeltme yaptı, 2'sinde biraz bozdu; kişi 10'u düzeltemedi, çünkü yerçekimi tek bir referans verir ve telefonun kendi ekseni etrafındaki dönüşünü belirleyemez. Bazı kişilerde hata telefon sabitken de sürüyor; bu, kişisel duruş farkına işaret ediyor.
+En uç örnekte (test kişisi 10) model 1. kayıtta iki sınıfı %100 doğru, 2. kayıtta **tamamen ters** tahmin ediyor. Kalibrasyon 9 test kişisinden 5'inde belirgin düzeltme yaptı, 2'sinde bozdu (kişi 12: %100 → %92, kişi 20: %90,6 → %79,9); kişi 10'u düzeltemedi, çünkü yerçekimi tek bir referans verir ve telefonun kendi ekseni etrafındaki dönüşünü belirleyemez. Bazı kişilerde hata telefon sabitken de sürüyor; bu, kişisel duruş farkına işaret ediyor.
+
+![Şekil 3](../results/figures/m3_takis_kalibrasyon.png)
+
+**Şekil 3.** Oturma/ayakta doğruluğu, UCI'nin iki kaydında: telefon sabitken ve kişi kendisi taktığında, kalibrasyonsuz ve kalibrasyonlu.
 
 ### 5.3 Başka bir telefonda ve yerleşimde genelleme (MotionSense, 8 test kişisi)
 
@@ -123,6 +137,10 @@ En uç örnekte (test kişisi 10) model 1. kayıtta iki sınıfı %100 doğru, 2
 
 UCI'de eğitilen model, cepteki iPhone verisinde neredeyse tamamen çöktü. Cep uylukta olduğu için yerleşim beldekinden çok farklıdır (MotionSense'te pencere içi dönüş hızı UCI'nin ~3 katı). Literatürde de ince ayar yapılmayan veri setleri arası denemelerde F1'in ~0,16'ya düştüğü raporlanmıştır. Kanonik yönde ortak eğitim, UCI başarısını korurken iPhone kullanıcılarında 0,913 macro-F1 sağladı; aynı veriyle kalibrasyonsuz eğitime göre +5,5 puan.
 
+![Şekil 4](../results/figures/m4_veri_setleri_arasi.png)
+
+**Şekil 4.** Hiç görülmemiş kişilerde macro-F1: UCI (bel, Samsung) ve MotionSense (cep, iPhone) test setleri.
+
 ### 5.4 Kişiselleştirme (8 iPhone kullanıcısı, ayrı test oturumları)
 
 Kişi başına uyarlama verisi: 148–236 pencere (~3–5 dk, ayrı kayıt denemeleri). Test: aynı kişinin 561–734 penceresi, tamamen ayrı uzun denemeler. Ayarlar 4 validation kullanıcısında seçildi.
@@ -134,8 +152,12 @@ Kişi başına uyarlama verisi: 148–236 pencere (~3–5 dk, ayrı kayıt denem
 | **Kanonik ortak (final)** | **yalnız son katman**, lr 1e-3, 5 epoch | **0,906** | **0,944** | **%92,5 → %96,0** | **0,900 → 0,874** |
 
 - **Kişiselleştirme çok güçlü ama bedelsiz değil:** Yalnız UCI'de eğitilmiş modelde 4 dakikalık veri, çökmüş başarıyı 0,08'den 0,84'e çıkarıyor. Ancak tüm ağ güncellendiği için model UCI'yi neredeyse tamamen unutuyor (**yıkıcı unutma**).
-- **Final modelde** temel zaten iyi olduğu için yalnızca son katmanı güncellemek yetiyor: kazanç +3,8 puan, unutma yalnızca 2,6 puan. 8 kişinin 5'inde iyileşme, 3'ünde değişim yok, hiçbirinde kötüleşme yok. En büyük kazanç başlangıçta en zayıf olan kişilerde (kişi 21: 0,84 → 0,96, kişi 24: 0,88 → 0,98).
+- **Final modelde** temel zaten iyi olduğu için yalnızca son katmanı güncellemek yetiyor: kazanç +3,8 puan, unutma yalnızca 2,6 puan. 8 kişinin 5'inde iyileşme, 3'ünde değişim yok (en büyük düşüş 0,001), anlamlı kötüleşme yok. En büyük kazançlar kişi 21 (0,84 → 0,96) ve kişi 24'te (0,88 → 0,98); başlangıçta en zayıf olan kişi 9 (0,79) ise değişmedi. Bu kişinin hatası son katmanla düzeltilemeyecek kadar derindeki özelliklerden geliyor olabilir.
 - **Sonuç:** Kalibrasyon + kanonik ortak eğitim genel bir modeli yeni bir telefona taşır; kişiselleştirme ise kalan kişisel farkı kapatır. İkisi rakip değil, tamamlayıcıdır.
+
+![Şekil 5](../results/figures/m7_kisisellestirme.png)
+
+**Şekil 5.** Kişiselleştirme öncesi ve sonrası, MotionSense'in 8 test kullanıcısı.
 
 ### 5.5 Hız ve boyut
 
@@ -148,15 +170,15 @@ Pencereler 1280 ms'de bir geldiği için çıkarım süresi kritik değildir.
 
 ## 6. Demo
 
-Canlı demoda iPhone belin sol önüne yatay takılır (güç düğmesi üstte, ekran dışarı); Mac paneli projeksiyonda gösterilir. Ayakta durma, oturma ve yürüme canlı gösterilir; birkaç adım yürüyünce kalibrasyonun devreye girmesi panelde izlenir. Merdiven sınıfları için önceden kaydedilmiş etiketli bir kayıt, panelde "OYNATMA" etiketiyle yeniden oynatılır. Okul ağına bağımlı olmamak için Mac, iPhone'un kişisel erişim noktasına bağlanır.
+Canlı demoda iPhone belin sol önüne yatay takılır (güç düğmesi üstte, ekran dışarı); Mac paneli projeksiyonda gösterilir. Ayakta durma, oturma ve yürüme canlı gösterilir; birkaç adım yürüyünce kalibrasyonun devreye girmesi panelde izlenir. Sınıfta merdiven olmadığı için merdiven sınıfları, MotionSense test kişisi 3'ün 165 saniyelik kaydıyla (yürü → merdiven çık → yürü → merdiven in → otur → ayakta; `experiments/demo_kaydi.py`, `data/demo/`) panelde "OYNATMA" etiketiyle ve gerçek etiketle birlikte yeniden oynatılır. Final model bu kişiyi eğitimde görmemiştir. Okul ağına bağımlı olmamak için Mac, iPhone'un kişisel erişim noktasına bağlanır.
 
 ## 7. Sınırlamalar
 
-- Kendi iPhone'umuzla (iPhone 18 Pro Max, bel) etiketli kişisel kayıt (A/B/C) sunum öncesinde alınacaktır; kişiselleştirmenin etkisi şu an MotionSense'in 8 kullanıcısında gösterilmiştir. MotionSense'te telefon belde değil cepte olduğu için bu kullanıcılar canlı demodaki yerleşimle birebir aynı değildir.
+- Kendi iPhone'umla (iPhone 18 Pro Max, bel) etiketli kişisel kayıt (A/B/C) ve kişiselleştirme bu çalışmada yapılmadı; sistem buna hazırdır (telefonda kayıt modu, `src/adapt.py`, sunucuda `--kisisel`). Kişiselleştirmenin etkisi MotionSense'in 8 kullanıcısında, ayrı test oturumlarıyla gösterilmiştir. MotionSense'te telefon belde değil cepte olduğu için bu kullanıcılar canlı demodaki yerleşimle birebir aynı değildir.
 - Kalibrasyon fikri kısmen test hata analizinden doğmuştur; bu yüzden UCI'deki kalibrasyon sonucu ek deney olarak raporlanmıştır.
 - Validation 5 kişilik olduğu için küçük farklar (< 1 puan) güvenilir değildir; bu nedenle 3 seed kullanılmış ve farklar std ile birlikte yorumlanmıştır.
 - Softmax skorları kalibre edilmiş güven değeri değildir. Paneldeki "son 3 pencere" yumuşatması yalnızca gösterim katmanıdır; raporlanan tüm metrikler ham model çıktısına aittir.
-- Tek kişiyle yapılacak kişisel deney bir vaka çalışmasıdır; tüm kullanıcılara genelleme iddiası taşımaz.
+- Yön kalibrasyonu yerçekimine dayandığı için telefonun dik eksen etrafındaki dönüşünü (yaw) belirleyemez; ikinci bir referans (yürüme yönü, manyetometre) sonraki adımdır.
 
 ## 8. Sonuç
 
@@ -164,7 +186,7 @@ Sıra bilgisini kullanan 1D-CNN, özet özellikli SVM'e göre özellikle yürüm
 
 ## 9. Tekrar üretilebilirlik
 
-Kod, deneyler ve eğitilmiş modeller repodadır (bkz. README). UCI aşaması Colab not defterinde (`notebooks/02_modeller_dlP.ipynb`), MotionSense deneyleri ve ortak eğitim Mac'te (`experiments/e6–e8`) yapılmıştır. Tüm bölmeler kişi bazlıdır ve seed'ler sabittir; `pytest` ile 11 test (ön işleme, Mac–Colab tahmin eşliği, canlı hat, sunucu uçtan uca, veri seti dönüşümü) çalıştırılabilir.
+Kod, deneyler ve eğitilmiş modeller repodadır (bkz. README). UCI aşaması Colab not defterinde (`notebooks/02_modeller_dlP.ipynb`), MotionSense deneyleri, ortak eğitim ve kişiselleştirme Mac'te (`experiments/e6–e8`) yapılmıştır. Eğitim eğrileri ve test hata matrisleri `experiments/uci_egri_ve_hata.py`, rapor grafikleri `experiments/grafikler.py`, demo oynatma kaydı `experiments/demo_kaydi.py` ile yeniden üretilir. Tüm bölmeler kişi bazlıdır ve seed'ler sabittir; `pytest` ile 11 test (ön işleme, Mac–Colab tahmin eşliği, canlı hat, sunucu uçtan uca, veri seti dönüşümü) çalıştırılabilir.
 
 ## Kaynaklar
 

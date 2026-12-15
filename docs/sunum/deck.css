@@ -41,3 +41,4 @@ section > *:nth-child(3){animation-delay:0.16s}
 section > *:nth-child(4){animation-delay:0.24s}
 @keyframes gir{from{opacity:0;transform:translateY(12px)}}
 .tablo.kucuk td,.tablo.kucuk th{font-size:24px;padding:10px 14px}
+.kart .sayi{font-size:56px}

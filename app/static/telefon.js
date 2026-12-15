@@ -139,6 +139,10 @@ for (const ad of ETIKETLER) {
 }
 
 el("kayit").onclick = () => {
+  if (!kayitAcik && !(ws && ws.readyState === WebSocket.OPEN)) {
+    yaz(el("kayitDurum"), "Önce Başlat'a bas: sunucuya bağlı değil");
+    return;
+  }
   kayitAcik = !kayitAcik;
   gonder({ tip: "kayit", acik: kayitAcik, oturum: el("oturum").value });
   el("kayit").textContent = kayitAcik ? "Kaydı durdur" : "Kaydı başlat";

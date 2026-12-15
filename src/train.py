@@ -1,4 +1,4 @@
-"""Eğitim araçları (Colab'daki Hücre 18/23/27 ile aynı tarif): Adam, gradyan kırpma, val macro-F1 ile erken durdurma."""
+"""Eğitim araçları (not defterinin 9. ve 14. hücreleriyle aynı tarif): Adam, gradyan kırpma, val macro-F1 ile erken durdurma."""
 import copy
 import time
 

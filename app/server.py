@@ -35,7 +35,7 @@ MAKS_SATIR = 2000
 
 
 class Kayit:
-    """Etiketli kişisel kayıt. CSV şeması rehberdeki gibi; birimler ham iOS (m/s², derece/s)."""
+    """Etiketli kişisel kayıt. CSV sütunları: session_id, activity, timestamp_ms, ax, ay, az, alpha, beta, gamma; birimler ham iOS (m/s², derece/s)."""
 
     def __init__(self):
         self.dosya = self.yazici = self.yol = None

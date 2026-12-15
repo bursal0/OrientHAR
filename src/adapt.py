@@ -4,6 +4,7 @@ Kullanım (kayıtlar canlı sistemin kayıt modunda alınır, data/raw/kisisel/ 
     .venv/bin/python -m src.adapt                 # A_*.csv ile uyarla, C_*.csv varsa önce/sonra ölç
 Çıktı: artifacts/v2/kisisel_s{seed}.pt  →  canlı sistem: .venv/bin/python -m app.server --kisisel
 """
+import argparse
 import copy
 import csv
 import json
@@ -53,6 +54,8 @@ def etiketli_pencereler(oturum):
 
 
 def main():
+    argparse.ArgumentParser(description="Kendi A/C kayıtlarınla kişiselleştirme; artifacts/v2/kisisel_s*.pt dosyalarını "
+                            "yeniden yazar.").parse_args()
     cet = json.loads((V2 / "ortak_kanonik_scaler.json").read_text())
     mu, sd = np.array(cet["mu"], np.float32), np.array(cet["sd"], np.float32) + np.float32(cet["eps"])
     olcek = lambda X: ((X - mu) / sd).astype(np.float32)
@@ -84,6 +87,7 @@ def main():
                 xb, yb = xb.to(CIHAZ), yb.to(CIHAZ)
                 opt.zero_grad()
                 kayip_fn(u(xb), yb).backward()
+                torch.nn.utils.clip_grad_norm_(u.siniflandirici.parameters(), 1.0)
                 opt.step()
         u.eval()
         kisisel.append(u)
